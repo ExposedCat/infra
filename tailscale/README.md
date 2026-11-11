@@ -22,7 +22,7 @@ ssh kitkat@server.local 'pm3 restart infra -d'
 ssh kitkat@server.local 'pm3 logs infra tailscale --once --lines 50'
 ```
 
-Open the login URL printed in the logs and authorize `server-infra` in your
+Open the login URL printed in the logs and authorize `housik` in your
 Tailscale account. No auth key is stored in the repository. The container
 allows ten minutes for initial login before restarting and trying again.
 Subsequent starts reuse the persisted login.
@@ -62,7 +62,7 @@ For example, to publish a local HTTP service on port `3000`, replace
 
 Commit, push, and deploy the change with pm3. Tailscale substitutes
 `${TS_CERT_DOMAIN}` with this node's HTTPS hostname. Visitors can then reach
-the app at `https://server-infra.<tailnet>.ts.net` without a Tailscale client.
+the app at `https://housik.<tailnet>.ts.net` without a Tailscale client.
 Keep the app's authentication enabled where access should require login.
 
 Additional apps can use path handlers if they support a URL prefix, or

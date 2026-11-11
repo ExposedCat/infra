@@ -8,7 +8,7 @@ image tag in `compose.yml`, then commit, push, and deploy with
 `pm3 restart infra -d`.
 
 The app binds to `127.0.0.1:4827`. The [Funnel configuration](../tailscale/config/serve.json)
-publishes it at the HTTPS root of `server-infra.<tailnet>.ts.net` after
+publishes it at the HTTPS root of `housik.<tailnet>.ts.net` after
 [Tailscale login and Funnel enablement](../tailscale/README.md).
 
 `PROTOCOL_HEADER`, `HOST_HEADER`, and `ADDRESS_HEADER` use the headers that

@@ -49,7 +49,7 @@ services:
     # Reach host-published ports, including loopback-only apps in other projects.
     network_mode: host
     environment:
-      - TS_HOSTNAME=server-infra
+      - TS_HOSTNAME=housik
       - TS_AUTH_ONCE=true
       - TS_ACCEPT_DNS=false
       - TS_USERSPACE=true
