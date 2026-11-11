@@ -5,6 +5,8 @@ PC configuration belongs in `ExposedCat/dotfiles`; PC services belong in
 `ExposedCat/local-infra`.
 
 - `compose.yml` and `signoz/`: container infrastructure and observability.
+- [`tailscale/`](tailscale/README.md): Tailscale container and public Funnel routes.
+- [`housik/`](housik/README.md): Housik app deployment and persistent data.
 - [`config/`](config/README.md): server service configuration.
 - `setup.sh` and `scripts/`: installation and checks on the server.
 

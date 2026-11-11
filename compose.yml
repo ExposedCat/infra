@@ -7,8 +7,67 @@ networks:
     external: true
   signoz-network:
     name: signoz-network
+  housik-network:
 
 services:
+  housik:
+    container_name: infra-housik
+    image: localhost/infra-housik:feab1a7
+    build:
+      context: https://github.com/Chipi-Chapa-Corp/housik.git#feab1a726883b7d01203218c4184cb77bcbb6c1c
+    init: true
+    environment:
+      # Funnel overwrites these headers with the visitor's HTTPS URL and IP.
+      - PROTOCOL_HEADER=x-forwarded-proto
+      - HOST_HEADER=x-forwarded-host
+      - ADDRESS_HEADER=x-forwarded-for
+      - XFF_DEPTH=1
+      - OPENAI_API_KEY=${HOUSIK_OPENAI_API_KEY:-}
+      - OPENAI_MODEL=${HOUSIK_OPENAI_MODEL:-gpt-4.1-mini}
+    networks:
+      - housik-network
+    ports:
+      - "127.0.0.1:4827:3000"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - --input-type=module
+        - -e
+        - "const response = await fetch('http://127.0.0.1:3000/'); if (!response.ok) process.exit(1);"
+      interval: 30s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+    volumes:
+      - housik-data:/app/data
+
+  tailscale:
+    container_name: infra-tailscale
+    image: docker.io/tailscale/tailscale:stable
+    # Reach host-published ports, including loopback-only apps in other projects.
+    network_mode: host
+    environment:
+      - TS_HOSTNAME=server-infra
+      - TS_AUTH_ONCE=true
+      - TS_ACCEPT_DNS=false
+      - TS_USERSPACE=true
+      - TS_BOOT_TIMEOUT=10m
+      - TS_STATE_DIR=/var/lib/tailscale
+      - TS_SOCKET=/var/run/tailscale/tailscaled.sock
+      - TS_SERVE_CONFIG=/etc/tailscale/serve.json
+    healthcheck:
+      test: [CMD, tailscale, status]
+      interval: 30s
+      timeout: 10s
+      start_period: 60s
+      retries: 3
+    restart: unless-stopped
+    volumes:
+      - tailscale-state:/var/lib/tailscale
+      - ./tailscale/config:/etc/tailscale:ro,Z
+
   ingester:
     command:
       - -c
@@ -208,6 +267,10 @@ services:
     restart: on-failure
 
 volumes:
+  housik-data:
+    name: infra-housik-data
+  tailscale-state:
+    name: infra-tailscale-state
   signoz-secrets:
     name: signoz-secrets
   signoz-metastore-postgres-0-data:
