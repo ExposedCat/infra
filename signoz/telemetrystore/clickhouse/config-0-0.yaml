@@ -17,7 +17,7 @@ logger:
   count: 10
   formatting:
     type: console
-  level: information
+  level: warning
   size: 1000M
 macros:
   replica: "00"
